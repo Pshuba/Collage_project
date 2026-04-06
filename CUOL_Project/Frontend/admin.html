@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Panel</title>
+</head>
+<body>
+    <h2>Admin Dashboard</h2>
+    <div id="welcome"></div>
+    <p><a href="user_management.html">User Management</a></p>
+    <p><a href="error_handling.html">Error Handling</a></p>
+    <p><a href="view_reports.html">View Reports</a></p>
+
+    <script>
+        const userType = localStorage.getItem('userType');
+        const userName = localStorage.getItem('userName');
+
+        if(userType !== 'admin'){
+            alert("Access denied");
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('welcome').innerText = `Welcome, ${userName}`;
+        }
+    </script>
+</body>
+</html>

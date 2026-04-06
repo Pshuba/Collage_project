@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Teacher Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: rgba(245, 247, 250, 0.85);
+            --bg-end: rgba(195, 207, 226, 0.85);
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --card-bg: #ffffff;
+            --ring: rgba(37, 99, 235, 0.22);
+            --border: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans";
+            color: var(--text);
+            background-image: linear-gradient(135deg, var(--bg-start), var(--bg-end)), url('../documents/FlowChart_img/21513.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 28px;
+            backdrop-filter: blur(4px);
+        }
+
+        .header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .badge { font-size: 12px; color: var(--muted); background: #f3f4f6; border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+        h2 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+        #welcome { margin: 6px 0 18px 0; color: var(--muted); }
+
+        .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .card-link { display: block; text-decoration: none; padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: #ffffff; color: var(--text); transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
+        .card-link:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 8px 24px var(--ring); }
+        .card-title { font-weight: 600; margin: 0 0 6px 0; }
+        .card-desc { margin: 0; font-size: 14px; color: var(--muted); }
+
+        @media (max-width: 560px) { .actions { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">Teacher</span>
+            <h2>Dashboard</h2>
+        </div>
+        <div id="welcome"></div>
+
+        <div class="actions">
+            <a class="card-link" href="mark_attendance.html">
+                <p class="card-title">Mark Attendance</p>
+                <p class="card-desc">Record daily attendance for your classes</p>
+            </a>
+            <a class="card-link" href="review_leave.html">
+                <p class="card-title">Review Leave Requests</p>
+                <p class="card-desc">Approve or reject student leave applications</p>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const userType = localStorage.getItem('userType');
+        const userName = localStorage.getItem('userName');
+
+        if(userType !== 'teacher'){
+            alert("Access denied");
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('welcome').innerText = `Welcome, ${userName}`;
+        }
+    </script>
+</body>
+</html>

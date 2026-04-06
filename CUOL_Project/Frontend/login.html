@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Smart Attendance System - Login </title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+
+<!--  BG image from CDN ( sometimes loading error ) -->
+
+  <style>
+    
+    :root {
+      --bg-start: rgba(245, 247, 250, 0.85);
+      --bg-end: rgba(195, 207, 226, 0.85);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+      --ring: rgba(37, 99, 235, 0.22);
+    
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+      --ring: rgba(37, 99, 235, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans";
+      color: var(--text);
+      background-image: linear-gradient(135deg, var(--bg-start), var(--bg-end)), url(https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80
+);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    #page {
+      text-align: center;
+      padding: 28px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .main-heading {
+      margin: 0 0 6px 0;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #0ea5e9, #6366f1 60%, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.25);
+    }
+
+    .subtitle { margin: 0 0 14px 0; color: var(--muted); }
+
+    input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 12px; border: 1px solid var(--border); }
+    #username, #password { border-radius: 12px; }
+    select { text-align: center; }
+    button { background: var(--primary); color: #fff; border: 1px solid var(--primary); cursor: pointer; transition: background 0.18s ease, transform 0.18s ease; }
+    button:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+    .field { position: relative; }
+    .toggle-password { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none; }
+
+  /*  .avatar { width: 150px; height: 150px;  border-radius: 1000px; background: #ede9fe; display: grid; place-items: center; margin: 0 auto 10px auto; }
+  */  
+  svg { width: 200px; height: 200px; fill: rgba(131, 131, 175, 0.231); }
+
+
+
+  </style>
+</head>
+
+<body>
+  
+  <div id="page">
+      <div class="avatar" aria-hidden="true">
+
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <!-- Head -->
+          <circle cx="12" cy="7" r="3" fill="rgb(131,131,175)"/>
+        
+          <!-- Half-circle body -->
+          <path d="M4 20a8 8 0 0 1 16 0z" fill="rgb(131,131,175)" />
+        </svg>
+    
+      </div>
+      <h1 class="main-heading">WELCOME </h1>
+    <h4 class="subtitle">We are very happy to see you here!</h4>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required />
+      <div class="field" style="width: 100%; margin-bottom: 15px;">
+        <input type="password" id="password" placeholder="Password" required />
+        <span class="toggle-password" onclick="togglePassword()">👁️</span>
+      </div>
+
+      <select id="userRole" required>
+        <option value="" disabled>Select role</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button type="submit">Login</button>
+    </form>
+    <!-- cleaned: removed unused loader simulation and waveform import -->
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('userRole').selectedIndex = 0;
+    });
+
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      const icon = document.querySelector(".toggle-password");
+      if (pwd.type === "password") {
+        pwd.type = "text";
+        icon.textContent = "🙈";
+      } else {
+        pwd.type = "password";
+        icon.textContent = "👁️";
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('userRole').value;
+
+      if (!role) {
+        alert('Please select a role.');
+        return;
+      }
+
+      axios.post('http://localhost:3000/login', { username, password, role })
+        .then(response => {
+          if (response.data.success) {
+            const user = response.data.user;
+            localStorage.setItem('userType', user.role);
+            localStorage.setItem('userName', user.name);
+
+            if (user.role === 'student') {
+              window.location.href = 'student.html';
+            } else if (user.role === 'teacher') {
+              window.location.href = 'teacher.html';
+            } else if (user.role === 'admin') {
+              window.location.href = 'admin.html';
+            } else {
+              alert('Unknown user type.');
+            }
+          } else {
+            alert('Login failed: ' + response.data.message);
+          }
+        })
+        .catch(error => {
+          if (error.response && error.response.data && error.response.data.message) {
+            alert('Login failed: ' + error.response.data.message);
+          } else {
+            alert('Login failed. Please check credentials.');
+          }
+          console.error('Login error details:', error);
+        });
+    });
+  </script>
+
+</body>
+
+</html>
